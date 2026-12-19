@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farmland and Soil Dryness Alert System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f5e9;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        .card {
+            background: #f1f8e9;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+        }
+
+        .value {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin: 8px;
+            border-radius: 6px;
+        }
+
+        .dry {
+            color: red;
+            font-weight: bold;
+        }
+
+        .normal {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>?? SMART FARMLAND</h1>
+    <h2>Soil Dryness Alert System</h2>
+
+    <div class="card">
+        <h3>Soil Moisture Level</h3>
+        <div class="value" id="moisture">65%</div>
+    </div>
+
+    <div class="card">
+        <h3>Soil Condition</h3>
+        <p id="condition" class="normal">
+            SOIL IS NORMAL
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>LED Alert</h3>
+        <p id="led">?? OFF</p>
+    </div>
+
+    <div class="card">
+        <h3>Buzzer Alert</h3>
+        <p id="buzzer">?? OFF</p>
+    </div>
+
+    <h3>Test Soil Moisture</h3>
+
+    <input type="range" min="0" max="100"
+    value="65" id="slider"
+    oninput="updateSystem(this.value)">
+
+    <p>Adjust the soil moisture level</p>
+
+    <button onclick="updateSystem(18)">
+        Dry Soil Test
+    </button>
+
+    <button onclick="updateSystem(65)">
+        Normal Soil Test
+    </button>
+
+</div>
+
+<script>
+
+function updateSystem(value) {
+
+    let moisture = Number(value);
+
+    document.getElementById("moisture").innerHTML =
+        moisture + "%";
+
+    let condition = document.getElementById("condition");
+    let led = document.getElementById("led");
+    let buzzer = document.getElementById("buzzer");
+
+    if (moisture < 30) {
+
+        condition.innerHTML = "!! DRY SOIL !!";
+        condition.className = "dry";
+
+        led.innerHTML = "?? ON";
+        buzzer.innerHTML = "?? ON";
+
+    } else {
+
+        condition.innerHTML = "SOIL IS NORMAL";
+        condition.className = "normal";
+
+        led.innerHTML = "?? OFF";
+        buzzer.innerHTML = "?? OFF";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
+    
+    
